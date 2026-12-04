@@ -130,24 +130,75 @@ pre {
 
 .track {
   display: flex;
-  gap: 56px;
   width: max-content;
-  animation: slide 28s linear infinite;
+  animation: slide 78s linear infinite;
+  will-change: transform;
+}
+
+.track > span {
+  flex: none;
+  padding-right: 64px;
+}
+
+.aurora {
+  position: absolute;
+  width: 160%;
+  height: 160%;
+  left: -30%;
+  top: -30%;
+  background:
+    radial-gradient(ellipse 28% 22% at 22% 28%, rgba(56, 189, 248, 0.22), transparent 68%),
+    radial-gradient(ellipse 26% 20% at 78% 22%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(ellipse 24% 18% at 48% 70%, rgba(45, 212, 191, 0.14), transparent 72%),
+    radial-gradient(ellipse 20% 16% at 70% 78%, rgba(192, 132, 252, 0.14), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
 }
 
 .stars {
   position: absolute;
-  inset: -200px 0 0;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.stars.near {
   background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
-    radial-gradient(1px 1px at 90px 140px, #bae6fd, transparent),
-    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
-    radial-gradient(1px 1px at 230px 210px, #c4b5fd, transparent),
-    radial-gradient(1px 1px at 280px 110px, #fff, transparent);
-  background-size: 320px 260px;
+    radial-gradient(1.7px 1.7px at 18px 36px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 86px 110px, #bae6fd, transparent),
+    radial-gradient(2px 2px at 154px 48px, #fff, transparent),
+    radial-gradient(1px 1px at 214px 168px, #c4b5fd, transparent),
+    radial-gradient(1.4px 1.4px at 250px 96px, #fff, transparent),
+    radial-gradient(1px 1px at 46px 188px, #e0f2fe, transparent);
+  background-size: 300px 240px;
   animation:
-    stars 40s linear infinite,
-    twinkle 4s ease-in-out infinite alternate;
+    pan-near 18s linear infinite,
+    twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.stars.mid {
+  background-image:
+    radial-gradient(1.3px 1.3px at 40px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 150px 24px, #bae6fd, transparent),
+    radial-gradient(1.6px 1.6px at 230px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 310px 90px, #c4b5fd, transparent),
+    radial-gradient(1px 1px at 96px 210px, #fff, transparent);
+  background-size: 380px 280px;
+  opacity: 0.75;
+  animation:
+    pan-mid 30s linear infinite,
+    twinkle 3.4s ease-in-out infinite alternate-reverse;
+}
+
+.stars.far {
+  background-image:
+    radial-gradient(1px 1px at 24px 48px, #fff, transparent),
+    radial-gradient(1px 1px at 170px 130px, #e0f2fe, transparent),
+    radial-gradient(1.3px 1.3px at 280px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 200px, #c4b5fd, transparent);
+  background-size: 460px 320px;
+  opacity: 0.5;
+  animation:
+    pan-far 48s linear infinite,
+    twinkle 4.8s ease-in-out infinite alternate;
 }
 
 .ring {
@@ -224,9 +275,27 @@ html {
   }
 }
 
-@keyframes stars {
+@keyframes pan-near {
   to {
-    transform: translateY(260px);
+    background-position: -300px 240px;
+  }
+}
+
+@keyframes pan-mid {
+  to {
+    background-position: -380px 280px;
+  }
+}
+
+@keyframes pan-far {
+  to {
+    background-position: 460px -320px;
+  }
+}
+
+@keyframes aurora {
+  to {
+    transform: translate3d(8%, -5%, 0) scale(1.08);
   }
 }
 
@@ -276,8 +345,11 @@ html {
 }
 
 @keyframes slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -290,16 +362,5 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .ty {
-    width: auto;
   }
 }

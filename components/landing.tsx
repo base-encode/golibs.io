@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { faqs, infra, packages, promises, steps } from "@/lib/packages";
 import { Mark } from "@/components/mark";
 
@@ -35,7 +35,13 @@ async function writeClipboard(text: string) {
 export function Landing() {
   const [copied, setCopied] = useState<string | null>(null);
   const [open, setOpen] = useState(0);
+  const [typed, setTyped] = useState(0);
   const ticker = [...packages, ...packages, ...packages, ...packages];
+
+  useEffect(() => {
+    const id = window.setInterval(() => setTyped((n) => n + 1), 7200);
+    return () => window.clearInterval(id);
+  }, []);
 
   function copy(id: string, text: string) {
     void writeClipboard(text);
@@ -46,8 +52,10 @@ export function Landing() {
   return (
     <div className="pg" style={{ position: "relative", overflowX: "hidden" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", pointerEvents: "none" }}>
-        <div className="stars" />
-        <div className="stars" style={{ backgroundSize: "470px 390px", animationDuration: "70s, 6s", animationDelay: "0s, -2s", opacity: 0.6 }} />
+        <div className="aurora" />
+        <div className="stars far" />
+        <div className="stars mid" />
+        <div className="stars near" />
         {orbs.map((orb) => (
           <div
             key={`${orb.top}-${orb.left ?? orb.right}`}
@@ -64,6 +72,10 @@ export function Landing() {
             }}
           />
         ))}
+        <div className="shoot" style={{ top: "16%", left: "88%" }} />
+        <div className="shoot" style={{ top: "36%", left: "70%", animationDelay: "2.6s", animationDuration: "8s" }} />
+        <div className="shoot" style={{ top: "58%", left: "92%", animationDelay: "5.1s", animationDuration: "9s" }} />
+        <div className="shoot" style={{ top: "78%", left: "64%", animationDelay: "7.4s", animationDuration: "7.5s" }} />
       </div>
 
       <header style={{ position: "sticky", top: 0, zIndex: 20, padding: "16px 20px 0" }}>
@@ -156,7 +168,7 @@ export function Landing() {
                 <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#4ade80" }} />
                 <span style={{ marginLeft: 10, fontSize: 13, color: "#7c88a3" }}>~/hello</span>
               </div>
-              <pre style={{ margin: 0, padding: "24px 24px 28px", fontSize: 14, lineHeight: 2, color: "#c3ccdf", minHeight: 168 }}>
+              <pre key={typed} style={{ margin: 0, padding: "24px 24px 28px", fontSize: 14, lineHeight: 2, color: "#c3ccdf", minHeight: 168 }}>
                 <span className="ty" style={{ ["--w" as string]: "31ch", animationDelay: ".6s" }}><span style={{ color: "#4b5b7c" }}>$</span> go mod init example.com/hello</span>
                 <span className="ty" style={{ ["--w" as string]: "31ch", animationDelay: "1.7s" }}><span style={{ color: "#4b5b7c" }}>$</span> go get <span style={{ color: "#7dd3fc" }}>golibs.io/base58</span></span>
                 <span className="ty" style={{ ["--w" as string]: "31ch", animationDelay: "2.8s", color: "#4ade80" }}>go: added golibs.io/base58</span>
