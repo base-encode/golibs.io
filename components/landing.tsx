@@ -153,7 +153,7 @@ export function Landing() {
               <span className="shine">you can verify.</span>
             </h1>
             <p className="up" style={{ margin: "28px 0 40px", fontSize: 19, color: "#a3aec6", maxWidth: 520, animationDelay: ".16s" }}>
-              Encoding, UUIDs, crypto and validation for Go. Don’t take our word for it: every version is recorded in Go’s public checksum database, documented on pkg.go.dev, and open for you to read before you install.
+              Encoding, UUIDs, crypto and .env files for Go. Don’t take our word for it: every version is recorded in Go’s public checksum database, documented on pkg.go.dev, and open for you to read before you install.
             </p>
             <div className="up" style={{ display: "flex", flexWrap: "wrap", gap: 12, animationDelay: ".24s" }}>
               <a className="btn" href="#packages" style={{ background: "linear-gradient(135deg, #38bdf8, #818cf8)", color: "#05080f", fontWeight: 600, padding: "15px 26px", borderRadius: 14 }}>Browse packages</a>

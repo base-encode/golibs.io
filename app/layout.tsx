@@ -20,7 +20,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "GoLibs — Go libraries you can verify",
   description:
-    "Encoding, UUIDs, crypto and validation for Go. Stable import paths at golibs.io, checksum-verified by the Go toolchain.",
+    "Encoding, UUIDs, crypto and .env files for Go. Stable import paths at golibs.io, checksum-verified by the Go toolchain.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
